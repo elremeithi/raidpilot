@@ -19,6 +19,28 @@ Install it on your phone's home screen (it is a PWA) and you get a native-feelin
 | Multi-server | Add any number of servers and switch between them |
 | Security | Password login, scrypt hash, HttpOnly SameSite cookie, CSRF header check, login rate limit. API keys stay on the RaidPilot server and never reach the browser |
 
+## Built for few taps
+
+| Task | Taps |
+|---|---|
+| Update a container that has an update (Dashboard → Needs attention) | 2: **Update**, then confirm |
+| Archive an alert (Dashboard) | 1 |
+| Start, restart or resume a container or VM (Docker / VMs tab) | 1 on the row |
+| Stop a container, shut down a VM | 2 on the row (tap, then confirm) |
+| Force update one container on a phone | 3: row, **Force update**, confirm |
+| Force update one container on a wide screen | 2: ⚡ on the row, confirm |
+| Bulk start/stop/restart/update/force | long-press a row (or **Select**), tick others, tap the action |
+| See update progress | nothing: a progress bar sits above the tab bar; tap it for the log |
+
+- **Tap to confirm.** Risky buttons turn red and ask again in place ("Stop?", "Force?").
+  A second tap within 4 seconds runs the action. There are no confirmation dialogs to dismiss.
+- **Quick actions on every row.** Phones get update, restart and start/stop on each row.
+  Screens 760 px wide or more also show force update, logs and WebUI.
+- **Long-press** (or right-click) a container to start selecting.
+- **Remembers** your last tab, Docker filter and live-stats setting.
+- **Keyboard** (desktop): `1`–`5` switch tabs, `n` opens notifications, `/` searches containers,
+  `u` updates all, `s` toggles select mode, `r` refreshes, `?` lists the shortcuts.
+
 ## How "force update" works
 
 Unraid's `updateContainer` API mutation runs Unraid's own

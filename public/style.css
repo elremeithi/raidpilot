@@ -164,3 +164,51 @@ table.t th { color: var(--muted); font-weight: 600; font-size: 12px; text-transf
   .toolbar .search { flex-basis: 100%; }
   .toolbar > .btn { flex: 1; padding: 9px 8px; }
 }
+
+/* ---------- quick actions ---------- */
+.crow { padding: 10px 10px 10px 14px; }
+.qa { display: flex; gap: 6px; align-items: center; flex: none; }
+.qbtn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); display: inline-grid; place-items: center; cursor: pointer; padding: 0; text-decoration: none; transition: background .15s, border-color .15s; }
+.qbtn:hover { border-color: #3a4757; background: #28323e; }
+.qbtn.ok { color: var(--ok); } .qbtn.bad { color: var(--bad); }
+.qbtn.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.qbtn:disabled { opacity: .6; }
+.item .ico .sdot { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); border: 2px solid var(--card); z-index: 1; }
+.sdot.ok { background: var(--ok) !important; } .sdot.bad { background: var(--bad) !important; } .sdot.warn { background: var(--warn) !important; }
+.item .ico { overflow: visible; }
+.item .ico img { border-radius: 10px; }
+.wide-only, .wide-only-flex { display: none !important; }
+@media (min-width: 760px) { .wide-only { display: inline-grid !important; } .wide-only-flex { display: flex !important; } }
+
+/* tap-to-confirm */
+.armed { background: var(--bad) !important; border-color: var(--bad) !important; color: #fff !important; animation: pulse 1s ease-in-out infinite; }
+.btn.primary.armed, .qbtn.accent.armed { background: #ff7a1a !important; border-color: #ff7a1a !important; }
+.qbtn.armed { width: auto; padding: 0 10px; }
+.qconfirm { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+@keyframes pulse { 50% { filter: brightness(1.18); } }
+.item.leaving { opacity: .35; transition: opacity .2s; pointer-events: none; }
+
+/* select bar */
+.select-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+.select-bar .btns .btn { flex: 1; }
+
+/* job dock */
+#dock { position: fixed; left: 12px; right: 12px; bottom: calc(72px + var(--safe-b)); z-index: 24; display: flex; flex-direction: column; gap: 6px; max-width: 640px; margin: 0 auto; pointer-events: none; }
+.dock-item { pointer-events: auto; display: flex; align-items: center; gap: 10px; background: var(--card2); border: 1px solid var(--info); border-radius: 12px; padding: 9px 12px; cursor: pointer; box-shadow: 0 8px 30px rgba(0,0,0,.45); animation: up .2s; }
+.dock-item.ok { border-color: var(--ok); } .dock-item.ok > span:first-child { color: var(--ok); font-weight: 800; }
+.dock-item.bad { border-color: var(--bad); } .dock-item.bad > span:first-child { color: var(--bad); font-weight: 800; }
+body:has(.select-bar) #dock { bottom: calc(170px + var(--safe-b)); }
+
+.attention { border-color: rgba(245, 165, 36, .45); }
+.attention .adv-row { padding: 8px 0; }
+kbd { background: var(--card2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 12px ui-monospace, monospace; }
+.toolbar .btn svg { flex: none; }
+@media (max-width: 560px) {
+  .toolbar > .btn { flex: 0 1 auto; }
+  .toolbar > #upd-all { flex: 1; }
+  .action-grid { grid-template-columns: repeat(3, 1fr); }
+}
+body:has(#dock .dock-item) main { padding-bottom: calc(160px + var(--safe-b)); }
+.qslot { width: 40px; height: 40px; flex: none; }
+/* Keep update buttons in their own column on wide screens so other actions line up. */
+@media (min-width: 760px) { .crow .qa { min-width: 268px; justify-content: flex-end; } }

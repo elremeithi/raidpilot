@@ -24,7 +24,8 @@ const OPS = {
       parityCheckStatus { status progress speed errors running paused correcting date duration }
     }
   }`,
-  Counts: `query Counts { docker { containers { id state isUpdateAvailable } } }`,
+  Counts: `query Counts { docker { containers { id names state isUpdateAvailable } } }`,
+  Alerts: `query Alerts { notifications { warningsAndAlerts { id title subject description importance timestamp formattedTimestamp } } }`,
   VmCounts: `query VmCounts { vms { domains { id state } } }`,
   NotifyCounts: `query NotifyCounts { notifications { overview { unread { info warning alert total } } } }`,
   Ups: `query Ups { upsDevices { id name model status battery { chargeLevel estimatedRuntime health } power { loadPercentage currentPower } } }`,

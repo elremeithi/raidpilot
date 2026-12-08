@@ -248,7 +248,7 @@ route('POST', '/api/servers/test', async (req, res, p, b) => {
 
 // ---------------- dashboard ----------------
 route('GET', '/api/s/:sid/overview', async (req, res, p) => {
-  const ops = ['Info', 'Metrics', 'Temps', 'ArraySummary', 'Counts', 'VmCounts', 'NotifyCounts', 'Ups'];
+  const ops = ['Info', 'Metrics', 'Temps', 'ArraySummary', 'Counts', 'VmCounts', 'NotifyCounts', 'Alerts', 'Ups'];
   const results = await Promise.allSettled(ops.map((op) => gql(p.sid, op, {}, { partial: true, timeout: 20000 })));
   const out = { errors: {} };
   results.forEach((r, i) => {
